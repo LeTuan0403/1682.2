@@ -1,0 +1,103 @@
+<h4 class="center-align">Edit Product</h4>
+
+{{#if error}}
+  <div class="card-panel red lighten-4 red-text center">{{error}}</div>
+{{/if}}
+
+<form 
+  action="/products/edit/{{product._id}}" 
+  method="POST" 
+  enctype="multipart/form-data" 
+  id="editProductForm"
+  class="col s8 offset-s2 card-panel"
+  onsubmit="return validateProductForm();"
+>
+
+  <!-- Product Name -->
+  <div class="input-field">
+    <input id="name" name="name" type="text" value="{{product.name}}" required>
+    <label for="name" class="active">Product Name</label>
+  </div>
+
+  <!-- Brand -->
+  <div class="input-field">
+    <input id="brand" name="brand" type="text" value="{{product.brand}}" required>
+    <label for="brand" class="active">Brand</label>
+  </div>
+
+  <!-- Price -->
+  <div class="input-field">
+    <input id="price" name="price" type="number" step="0.01" min="0" value="{{product.price}}" required>
+    <label for="price" class="active">Price ($)</label>
+  </div>
+
+  <!-- Category -->
+  <div class="input-field">
+    <select id="category" name="category" required>
+      {{#each categories}}
+        <option value="{{this._id}}" {{#if (eq this._id ../product.category._id)}}selected{{/if}}>
+          {{this.name}}
+        </option>
+      {{/each}}
+    </select>
+    <label>Category</label>
+  </div>
+
+  <!-- Current Image -->
+  {{#if product.image}}
+  <div class="center-align" style="margin: 20px 0;">
+    <p><strong>Current Image:</strong></p>
+    <img 
+      src="/uploads/{{product.image}}" 
+      alt="{{product.name}}" 
+      class="responsive-img z-depth-2" 
+      style="max-width: 250px; border-radius: 8px;"
+    >
+  </div>
+  {{/if}}
+
+  <!-- Upload New Image -->
+  <div class="file-field input-field">
+    <div class="btn blue">
+      <span>Change Image</span>
+      <input type="file" name="image" id="image" accept="image/*">
+    </div>
+    <div class="file-path-wrapper">
+      <input class="file-path validate" type="text" placeholder="Upload new image (optional)">
+    </div>
+  </div>
+
+  <div class="center-align" style="margin-top: 20px;">
+    <button type="submit" class="btn waves-effect waves-light">Update</button>
+    <a href="/products" class="btn grey lighten-1">Cancel</a>
+  </div>
+</form>
+
+<!-- Materialize JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var elems = document.querySelectorAll('select');
+    if (typeof M !== 'undefined') {
+      M.FormSelect.init(elems);
+    }
+  });
+
+  function validateProductForm() {
+    const name = document.getElementById('name').value.trim();
+    const brand = document.getElementById('brand').value.trim();
+    const price = document.getElementById('price').value.trim();
+    const category = document.getElementById('category').value;
+
+    if (!name || !brand || !price || !category) {
+      if (typeof M !== 'undefined') {
+        M.toast({ html: 'Please fill in all required fields.', classes: 'red' });
+      } else {
+        alert('Please fill in all required fields.');
+      }
+      return false;
+    }
+    return true;
+  }
+</script>

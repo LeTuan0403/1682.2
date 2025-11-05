@@ -1,0 +1,42 @@
+<h2 class="center-align">Register</h2>
+
+<div class="row">
+  <form action="/auth/register" method="post" class="col s6 offset-s3 card-panel">
+    {{#if error}}
+      <p class="red-text center">{{error}}</p>
+    {{/if}}
+
+    <div class="input-field">
+      <input id="username" type="text" name="username" value="{{username}}" required>
+      <label for="username">Username</label>
+    </div>
+
+    <div class="input-field">
+      <input id="password" type="password" name="password" required>
+      <label for="password">Password</label>
+    </div>
+
+    <!-- Optional Role Selector (for demo/testing) -->
+    <div class="input-field">
+      <select name="role">
+        <option value="customer" selected>Customer</option>
+        <option value="admin">Admin</option>
+      </select>
+      <label>Role</label>
+    </div>
+
+    <div class="center-align" style="margin-top: 20px;">
+      <button type="submit" class="btn waves-effect waves-light">Register</button>
+      <a href="/auth/login" class="btn grey">Login</a>
+    </div>
+  </form>
+</div>
+
+<!-- Materialize JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const elems = document.querySelectorAll('select');
+    M.FormSelect.init(elems);
+  });
+</script>

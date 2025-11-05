@@ -1,0 +1,108 @@
+<h4 class="center-align">Product List</h4>
+
+<!-- Search / Sort / Filter Form -->
+<form method="get" action="/products" class="row">
+  <div class="input-field col s4">
+    <input id="q" name="q" type="text" value="{{q}}">
+    <label for="q">Search by product name</label>
+  </div>
+
+  <div class="input-field col s3">
+    <select name="sort">
+      <option value="">Sort by</option>
+      <option value="name_asc" {{#if (eq sort "name_asc")}}selected{{/if}}>Name ↑</option>
+      <option value="name_desc" {{#if (eq sort "name_desc")}}selected{{/if}}>Name ↓</option>
+      <option value="price_asc" {{#if (eq sort "price_asc")}}selected{{/if}}>Price ↑</option>
+      <option value="price_desc" {{#if (eq sort "price_desc")}}selected{{/if}}>Price ↓</option>
+    </select>
+    <label>Sort</label>
+  </div>
+
+  <div class="input-field col s3">
+    <select name="category">
+      <option value="">All Categories</option>
+      {{#each categories}}
+        <option value="{{this._id}}" {{#if (eq this._id ../selectedCategory)}}selected{{/if}}>
+          {{this.name}}
+        </option>
+      {{/each}}
+    </select>
+    <label>Filter by Category</label>
+  </div>
+
+  <div class="col s2">
+    <button type="submit" class="btn waves-effect waves-light">Apply</button>
+  </div>
+</form>
+
+<!-- Add Button (Admin only) -->
+{{#if user}}
+  {{#if (eq user.role "admin")}}
+  <div class="row">
+    <div class="col s12 right-align">
+      <a href="/products/add" class="btn waves-effect waves-light">
+        <i class="material-icons left">add</i>Add New
+      </a>
+    </div>
+  </div>
+  {{/if}}
+{{/if}}
+
+<!-- Product Table -->
+<table class="striped responsive-table centered">
+  <thead>
+    <tr>
+      <th>Image</th>
+      <th>Name</th>
+      <th>Brand</th>
+      <th>Price</th>
+      <th>Category</th>
+      {{#if user}}
+        {{#if (eq user.role "admin")}}
+        <th>Actions</th>
+        {{/if}}
+      {{/if}}
+    </tr>
+  </thead>
+
+  <tbody>
+    {{#each products}}
+    <tr>
+      <td>
+        {{#if this.image}}
+          <img src="/uploads/{{this.image}}" alt="{{this.name}}" style="width:70px;height:70px;object-fit:cover;border-radius:6px;">
+        {{else}}
+          <span class="grey-text">No image</span>
+        {{/if}}
+      </td>
+      <td>{{this.name}}</td>
+      <td>{{this.brand}}</td>
+      <td>${{this.price}}</td>
+      <td>{{this.category.name}}</td>
+
+      {{#if ../user}}
+        {{#if (eq ../user.role "admin")}}
+        <td>
+          <a href="/products/edit/{{this._id}}" class="btn-small yellow darken-2">Edit</a>
+          <a href="/products/delete/{{this._id}}" class="btn-small red darken-2" onclick="return confirm('Delete this product?')">Delete</a>
+        </td>
+        {{/if}}
+      {{/if}}
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+<p class="right grey-text">Total: {{products.length}} products</p>
+
+<!-- Materialize JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const selects = document.querySelectorAll('select');
+    if (typeof M !== 'undefined') {
+      M.FormSelect.init(selects);
+    }
+  });
+</script>

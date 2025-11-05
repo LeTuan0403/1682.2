@@ -1,0 +1,6 @@
+<h2>Edit Category</h2>
+<form action="/categories/edit/{{category._id}}" method="post">
+  <p>Name: <input type="text" name="name" value="{{category.name}}" required></p>
+  <p>Description: <input type="text" name="description" value="{{category.description}}"></p>
+  <p><button type="submit">Update</button></p>
+</form>

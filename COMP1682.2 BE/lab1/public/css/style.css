@@ -1,0 +1,109 @@
+/* ===========================
+   Global styles
+   =========================== */
+body {
+  background-color: #f8f9fa;
+  font-family: 'Roboto', sans-serif;
+  color: #333;
+  padding: 40px;
+}
+
+h2 {
+  color: #2c3e50;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+/* ===========================
+   Buttons & Links
+   =========================== */
+.btn, .btn-small {
+  border-radius: 6px;
+  text-transform: none;
+  font-weight: 500;
+}
+
+.btn i {
+  font-size: 1.3rem;
+}
+
+/* spacing for add-new button */
+a.btn i.left {
+  margin-right: 6px;
+}
+
+/* ===========================
+   Table styling
+   =========================== */
+table {
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+table th {
+  background-color: #eceff1;
+  color: #37474f;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+table td, table th {
+  padding: 12px 15px;
+}
+
+table tr:hover {
+  background-color: #f2f2f2;
+}
+
+/* ===========================
+   Forms
+   =========================== */
+.input-field input[type=text]:focus + label,
+.input-field select:focus + label {
+  color: #1976d2 !important;
+}
+
+.input-field input[type=text]:focus,
+.select-wrapper input.select-dropdown:focus {
+  border-bottom: 1px solid #1976d2 !important;
+  box-shadow: 0 1px 0 0 #1976d2 !important;
+}
+
+label {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* ===========================
+   Footer info
+   =========================== */
+p.right.grey-text {
+  margin-top: 15px;
+  font-style: italic;
+  color: #777 !important;
+}
+
+/* ===========================
+   Layout tweaks
+   =========================== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+nav {
+  background-color: #1565c0;
+}
+
+nav a.brand-logo {
+  font-weight: 600;
+}
+
+footer {
+  margin-top: 40px;
+  padding: 20px 0;
+  background-color: #1565c0;
+  color: #fff;
+  text-align: center;
+}

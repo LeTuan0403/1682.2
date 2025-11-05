@@ -1,0 +1,22 @@
+<h1>Welcome to {{title}}</h1>
+<p>This is your first Handlebars page.</p>
+{{#if session.user}}
+  <h4>Hello, {{session.user.username}} 👋</h4>
+  <p>You are logged in as <strong>{{session.user.role}}</strong>.</p>
+{{else}}
+  <p>Please <a href="/auth/login">login</a> or <a href="/auth/register">register</a>.</p>
+{{/if}}
+<p>
+  Demo pages:
+  <a href="/products">Products</a> |
+  <a href="./auth/register">Register</a> |
+  <a href="./auth/login">Login</a>
+</p>
+
+<link rel="stylesheet" href="/css/style.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+<ul>
+  <li><a href="/categories">Manage Categories</a></li>
+  <li><a href="/products">Manage Products</a></li>
+</ul>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>{{title}}</title>
+  <!-- Materialize CSS CDN -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+</head>
+<body>
+  <!-- Big hero header for home layout -->
+  <header>
+    <div class="parallax-container">
+      <div class="parallax"><img src="/images/hero.jpg" alt="hero image"></div>
+      <div class="container" style="padding: 80px 0;">
+        <h1 class="white-text">Welcome to Lab2 Demo</h1>
+        <p class="white-text">Node.js - Express - MongoDB - Handlebars</p>
+        <a href="/products" class="btn large">View Products</a>
+      </div>
+    </div>
+    <nav class="transparent z-depth-0">
+      <div class="nav-wrapper container">
+        <a href="/" class="brand-logo white-text">Lab2</a>
+        <ul id="nav-mobile" class="right hide-on-med-and-down">
+    {{#if session.user}}
+      <li><a class="white-text">Hi, {{session.user.username}} 👋</a></li>
+      {{#if (eq session.user.role "admin")}}
+        <li><a class="white-text" href="/admin">Admin</a></li>
+      {{/if}}
+      <li><a class="white-text" href="/auth/logout">Logout</a></li>
+    {{else}}
+      <li><a class="white-text" href="/auth/login">Login</a></li>
+      <li><a class="white-text" href="/auth/register">Register</a></li>
+    {{/if}}
+  </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" style="margin-top: 30px;">
+    {{{body}}}
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col s12">
+          <p class="grey-text">© {{year}} Lab2 - Demo project</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Materialize JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="/scripts/materialize-fix.js"></script>
+  <script src="/scripts/validation.js"></script>
+
+  <script>
+    // helper for footer year (if you prefer server-side, you can pass `year` from route)
+    document.addEventListener('DOMContentLoaded', function(){
+      var elems = document.querySelectorAll('.parallax');
+      M.Parallax.init(elems);
+    });
+  </script>
+</body>
+</html>
